@@ -14,7 +14,7 @@ pip install -e ".[dev]" --break-system-packages
 
 # Configure Azure AI Foundry (Entra ID auth — run `az login`; no API key needed)
 export AZURE_OPENAI_ENDPOINT="https://<resource>.services.ai.azure.com/openai/v1"
-export AZURE_OPENAI_DEPLOYMENT="gpt-5.6-terra"
+export AZURE_OPENAI_DEPLOYMENT="gpt-6.3-astra"
 
 # Start the server
 oracle server &
@@ -90,7 +90,7 @@ Ingestion → Signal Extraction → Prediction Engine → Calibration Tracker
 az acr build --registry acroracle --image oracle:v1 .
 az containerapp update --name the-oracle -g rg-oracle-prod \
   --image acroracle.azurecr.io/oracle:v1 \
-  --env-vars AZURE_OPENAI_ENDPOINT=https://<resource>.services.ai.azure.com/openai/v1 AZURE_OPENAI_DEPLOYMENT=gpt-5.6-terra ORACLE_DB=postgresql://... \
+  --env-vars AZURE_OPENAI_ENDPOINT=https://<resource>.services.ai.azure.com/openai/v1 AZURE_OPENAI_DEPLOYMENT=gpt-6.3-astra ORACLE_DB=postgresql://... \
   # use a managed identity with the "Cognitive Services OpenAI User" role
   --ingress external --target-port 8001
 ```

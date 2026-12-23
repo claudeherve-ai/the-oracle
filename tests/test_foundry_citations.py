@@ -24,7 +24,7 @@ def test_normalize_endpoint(raw):
 
 def test_default_deployment(monkeypatch):
     monkeypatch.delenv("AZURE_OPENAI_DEPLOYMENT", raising=False)
-    assert OpenAIProvider().model_name == "gpt-5.6-terra"
+    assert OpenAIProvider().model_name == "gpt-6.3-astra"
 
 
 async def test_missing_endpoint_fails_loudly(monkeypatch):

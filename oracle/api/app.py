@@ -19,7 +19,7 @@ logger = logging.getLogger("oracle")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("The Oracle starting...")
-    logger.info("  LLM: %s", os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-5.6-terra") if os.getenv("AZURE_OPENAI_ENDPOINT") else "NOT CONFIGURED (set AZURE_OPENAI_ENDPOINT)")
+    logger.info("  LLM: %s", os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-6.3-astra") if os.getenv("AZURE_OPENAI_ENDPOINT") else "NOT CONFIGURED (set AZURE_OPENAI_ENDPOINT)")
     logger.info("  DB: %s", os.getenv("ORACLE_DB", "sqlite:///oracle.db"))
     yield
     logger.info("The Oracle shutting down.")
