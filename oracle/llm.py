@@ -1,7 +1,7 @@
 """LLM provider protocol — testable abstraction for all LLM calls.
 
 All modules in The Oracle accept an LLMProvider for generation.
-Uses Azure AI Foundry (Responses API) with gpt-5.6-terra by default.
+Uses Azure AI Foundry (Responses API) with gpt-6.3-astra by default.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ class LLMProvider(Protocol):
     def model_name(self) -> str: ...
 
 
-DEFAULT_MODEL = "gpt-5.6-terra"
+DEFAULT_MODEL = "gpt-6.3-astra"
 ENTRA_SCOPE = "https://ai.azure.com/.default"
 
 
@@ -57,7 +57,7 @@ def normalize_endpoint(endpoint: str) -> str:
 
 
 class OpenAIProvider:
-    """Azure AI Foundry provider (Responses API, ``gpt-5.6-terra`` by default).
+    """Azure AI Foundry provider (Responses API, ``gpt-6.3-astra`` by default).
 
     Authenticates with Microsoft Entra ID (``DefaultAzureCredential``) unless an
     explicit ``api_key`` / ``AZURE_OPENAI_API_KEY`` is supplied. Reasoning
